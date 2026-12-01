@@ -27,11 +27,13 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Volz Method Piano Lessons | In-Home Piano Lessons in Utah",
+    default: "Volz Method Piano Lessons | We Drive to You",
     template: "%s | Volz Method Piano Lessons",
   },
+  // Wording from Mike Volz (Dec 1, 2026): keep "in-home piano lessons" out of
+  // the Google listing so families see right away that we drive to them.
   description:
-    "In-home piano lessons for kids across Salt Lake, Utah and Davis counties. A Volz Method teacher drives to your house. From $29 per half hour.",
+    "We drive to your house to teach your kids piano. We serve families across Salt Lake, Utah, and Davis counties. From $29 per half hour.",
   applicationName: "Volz Method Piano Lessons",
   authors: [{ name: "Volz Method Piano Lessons" }],
   generator: "Next.js",
@@ -56,16 +58,16 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: "Volz Method Piano Lessons",
-    title: "Volz Method Piano Lessons | In-Home Piano Lessons in Utah",
+    title: "Volz Method Piano Lessons | We Drive to You",
     description:
-      "In-home piano lessons across Utah. Our teachers drive to your house. The Volz Method meets every child where they are.",
+      "We drive to your house to teach your kids piano. We serve families across Salt Lake, Utah, and Davis counties. From $29 per half hour.",
     images: OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Volz Method Piano Lessons | In-Home Piano Lessons in Utah",
+    title: "Volz Method Piano Lessons | We Drive to You",
     description:
-      "In-home piano lessons across Utah. The Volz Method teaches the music your child wants to play.",
+      "We drive to your house to teach your kids piano. We serve families across Salt Lake, Utah, and Davis counties. From $29 per half hour.",
     images: [OG_IMAGE.url],
   },
   robots: {
@@ -135,7 +137,7 @@ export default function RootLayout({
   preconnect("https://googleads.g.doubleclick.net");
   preconnect("https://www.google.com");
 
-  return (
+  return (
     // suppressHydrationWarning: MOTION_INIT_SCRIPT sets data-motion on <html>
     // before React hydrates, on purpose. This silences only <html>'s own
     // attributes; mismatches anywhere else still warn.

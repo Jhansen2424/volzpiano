@@ -30,7 +30,29 @@ describe("Root metadata", () => {
   it("has a description that mentions the value proposition", () => {
     expect(rootMetadata.description).toBeTruthy();
     expect((rootMetadata.description as string).toLowerCase()).toContain(
-      "in-home"
+      "we drive to your house"
+    );
+  });
+
+  // Mike Volz (Dec 1, 2026): the Google listing must say "We Drive to You",
+  // never "in-home piano lessons" (with or without the hyphen).
+  it("keeps 'in-home' out of the homepage listing text", () => {
+    const og = rootMetadata.openGraph as { title?: string; description?: string };
+    const tw = rootMetadata.twitter as { title?: string; description?: string };
+    const listing = [
+      (rootMetadata.title as { default: string }).default,
+      rootMetadata.description as string,
+      og.title,
+      og.description,
+      tw.title,
+      tw.description,
+    ];
+    for (const text of listing) {
+      expect(text).toBeTruthy();
+      expect(text).not.toMatch(/in[- ]home/i);
+    }
+    expect((rootMetadata.title as { default: string }).default).toBe(
+      "Volz Method Piano Lessons | We Drive to You"
     );
   });
 

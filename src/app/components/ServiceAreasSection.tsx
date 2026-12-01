@@ -21,7 +21,7 @@ export default function ServiceAreasSection() {
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
         <div className="mx-auto max-w-3xl text-center">
           <h2 id="areas-heading" className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl">
-            In-home piano lessons across Utah
+            Where our teachers drive
           </h2>
           <p className="mt-5 text-lg text-zinc-700">
             Our teachers drive to homes in Salt Lake, Utah and Davis counties. Lessons are $29–$52 per half hour,
