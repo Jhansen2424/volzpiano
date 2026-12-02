@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ChipIcon, FooterLinks } from "./_components/ui";
+import StickyBookBar from "@/app/components/StickyBookBar";
 
 /**
  * Layout for all PPC landing pages.
@@ -45,7 +46,7 @@ export default function LpLayout({ children }: { children: React.ReactNode }) {
           <a
             href="#book"
             data-cta="header"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:text-accent-hover"
+            className="-my-3 inline-flex items-center gap-1.5 py-3 text-sm font-bold text-accent hover:text-accent-hover"
           >
             Book a free call
             <ChipIcon name="arrow" className="h-4 w-4" />
@@ -68,8 +69,9 @@ export default function LpLayout({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      {/* Sticky mobile CTA bar — zero JS, anchor link only */}
-      <aside aria-label="Book a free call" className="fixed inset-x-0 bottom-0 z-50 border-t border-[#ecdfce] bg-cream/95 backdrop-blur-sm shadow-[0_-4px_20px_rgba(120,80,45,0.10)] lg:hidden">
+      {/* Sticky mobile CTA bar — an anchor link; it slides away while the
+          calendar or the footer is on screen (StickyBookBar). */}
+      <StickyBookBar className="fixed inset-x-0 bottom-0 z-50 border-t border-[#ecdfce] bg-cream/95 backdrop-blur-sm shadow-[0_-4px_20px_rgba(120,80,45,0.10)] lg:hidden">
         <div className="mx-auto max-w-md px-4 py-3">
           <a
             href="#book"
@@ -79,7 +81,7 @@ export default function LpLayout({ children }: { children: React.ReactNode }) {
             Book Free Call
           </a>
         </div>
-      </aside>
+      </StickyBookBar>
     </div>
   );
 }

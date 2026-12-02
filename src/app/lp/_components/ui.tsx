@@ -98,21 +98,21 @@ export function BookButton({
 /** Small helper so pages don't import Link/CALENDLY directly for the privacy link. */
 export function FooterLinks() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-zinc-600">
-      <Link href="/privacy-policy-2" className="hover:text-zinc-900">
+    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-0 text-xs text-zinc-600 sm:gap-y-2">
+      <Link href="/privacy-policy-2" className="inline-flex min-h-11 items-center hover:text-zinc-900 sm:min-h-0">
         Privacy Policy
       </Link>
       <span aria-hidden>·</span>
-      <Link href="/accessibility" className="hover:text-zinc-900">
+      <Link href="/accessibility" className="inline-flex min-h-11 items-center hover:text-zinc-900 sm:min-h-0">
         Accessibility
       </Link>
       <span aria-hidden>·</span>
-      <a href={CALENDLY_URL} className="hover:text-zinc-900" target="_blank" rel="noopener noreferrer">
+      <a href={CALENDLY_URL} className="inline-flex min-h-11 items-center hover:text-zinc-900 sm:min-h-0" target="_blank" rel="noopener noreferrer">
         Book a call<span className="sr-only"> (opens in a new tab)</span>
       </a>
       <span aria-hidden>·</span>
       {/* WCAG 2.2.2: landing pages animate too, so they get the pause control */}
-      <MotionToggle className="hover:text-zinc-900" />
+      <MotionToggle className="inline-flex min-h-11 items-center hover:text-zinc-900 sm:min-h-0" />
     </div>
   );
 }

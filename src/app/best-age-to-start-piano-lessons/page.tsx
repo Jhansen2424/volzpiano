@@ -160,7 +160,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
     >
       <div className="flex items-start gap-3 mb-3">
         <span className="flex-shrink-0 mt-0.5 h-5 w-5 rounded-full bg-brand flex items-center justify-center">
-          <span className="text-[10px] font-bold text-white">Q</span>
+          <span className="text-xs font-bold text-white">Q</span>
         </span>
         <h3 className="text-lg font-bold text-zinc-900">{q}</h3>
       </div>

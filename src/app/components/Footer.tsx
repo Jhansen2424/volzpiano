@@ -86,28 +86,28 @@ export default function Footer() {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 sm:gap-y-3">
               <Link
                 href="/areas-we-serve"
-                className="text-sm text-white/70 transition-colors duration-200 hover:text-white"
+                className="inline-flex min-h-11 items-center text-sm text-white/70 transition-colors duration-200 hover:text-white sm:min-h-0"
               >
                 Areas We Serve
               </Link>
               <Link
                 href="/our-teachers"
-                className="text-sm text-white/70 transition-colors duration-200 hover:text-white"
+                className="inline-flex min-h-11 items-center text-sm text-white/70 transition-colors duration-200 hover:text-white sm:min-h-0"
               >
                 Our Teachers
               </Link>
               <Link
                 href="/privacy-policy-2"
-                className="text-sm text-white/70 transition-colors duration-200 hover:text-white"
+                className="inline-flex min-h-11 items-center text-sm text-white/70 transition-colors duration-200 hover:text-white sm:min-h-0"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/accessibility"
-                className="text-sm text-white/70 transition-colors duration-200 hover:text-white"
+                className="inline-flex min-h-11 items-center text-sm text-white/70 transition-colors duration-200 hover:text-white sm:min-h-0"
               >
                 Accessibility
               </Link>
@@ -117,13 +117,13 @@ export default function Footer() {
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-white/70 transition-colors duration-200 hover:text-white"
+                  className="inline-flex min-h-11 items-center text-sm text-white/70 transition-colors duration-200 hover:text-white sm:min-h-0"
                 >
                   {p.name}
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ))}
-              <MotionToggle className="text-sm text-white/70 transition-colors duration-200 hover:text-white" />
+              <MotionToggle className="inline-flex min-h-11 items-center text-sm text-white/70 transition-colors duration-200 hover:text-white sm:min-h-0" />
               <span className="text-white/20" aria-hidden="true">|</span>
               <span className="text-sm text-white/60">
                 &copy; {new Date().getFullYear()} Volz Method Piano Lessons. Designed &amp; Developed by{" "}

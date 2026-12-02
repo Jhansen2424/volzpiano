@@ -23,6 +23,7 @@ import Link from "next/link";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
 import BookingEmbed from "@/app/lp/_components/BookingEmbed";
+import StickyBookBar from "@/app/components/StickyBookBar";
 import LpAnalytics from "@/app/lp/_components/LpAnalytics";
 import { HowItWorks, OfferCard, TrustBar } from "@/app/lp/_components/sections";
 import SocialProof from "@/app/lp/_components/SocialProof";
@@ -137,7 +138,7 @@ export default function LandingPage({
                       {c.name}
                     </span>
                   ) : (
-                    <Link href={c.href} className="underline-offset-2 hover:underline">
+                    <Link href={c.href} className="-my-3 inline-block py-3 underline-offset-2 hover:underline">
                       {c.name}
                     </Link>
                   )}
@@ -285,9 +286,8 @@ export default function LandingPage({
       </section>
 
       {/* Sticky booking button on phones */}
-      <aside
-        aria-label="Book a free call"
-        data-sticky-cta
+      <StickyBookBar
+        stickyCta
         className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-zinc-900/95 p-3 backdrop-blur sm:hidden"
       >
         <a
@@ -297,7 +297,7 @@ export default function LandingPage({
         >
           Book a Free 15-Min Call
         </a>
-      </aside>
+      </StickyBookBar>
     </main>
   );
 }

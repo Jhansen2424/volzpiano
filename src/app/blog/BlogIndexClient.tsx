@@ -143,13 +143,14 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
               placeholder="Search articles..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-lg border border-zinc-200 px-4 py-2 text-sm text-zinc-700 placeholder:text-zinc-500 focus:border-accent sm:w-72"
+              className="w-full rounded-lg border border-zinc-200 px-4 py-2.5 text-base text-zinc-700 placeholder:text-zinc-500 focus:border-accent sm:w-72 sm:py-2 sm:text-sm"
             />
-            <div className="flex flex-wrap gap-2">
+            {/* Phones: one swipeable row instead of ~13 wrapped rows of chips. */}
+            <div className="-mx-6 flex w-[calc(100%+3rem)] gap-2 overflow-x-auto px-6 pb-2 sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
               <button
                 onClick={() => setSelectedTag(null)}
                 aria-pressed={!selectedTag}
-                className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider transition-colors ${
+                className={`min-h-9 shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider transition-colors sm:min-h-0 ${
                   !selectedTag
                     ? "bg-brand text-zinc-900"
                     : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"
@@ -162,7 +163,7 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
                   key={tag}
                   onClick={() => setSelectedTag(tag === selectedTag ? null : tag)}
                   aria-pressed={selectedTag === tag}
-                  className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider transition-colors ${
+                  className={`min-h-9 shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider transition-colors sm:min-h-0 ${
                     tag === selectedTag
                       ? "bg-brand text-zinc-900"
                       : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"
@@ -192,11 +193,11 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
           </div>
 
           {totalPages > 1 && (
-            <nav aria-label="Blog pages" className="mt-12 flex items-center justify-center gap-2">
+            <nav aria-label="Blog pages" className="mt-12 flex items-center justify-center gap-1 sm:gap-2">
               <button
                 onClick={() => goToPage(page - 1)}
                 disabled={page === 1}
-                className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-500 transition-colors hover:bg-zinc-100 disabled:pointer-events-none disabled:opacity-30"
+                className="whitespace-nowrap rounded-lg px-2 py-2.5 text-sm font-semibold text-zinc-500 transition-colors hover:bg-zinc-100 disabled:pointer-events-none disabled:opacity-30 sm:px-3 sm:py-2"
               >
                 <span aria-hidden="true">← </span>Prev
               </button>
@@ -218,7 +219,7 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
                       onClick={() => goToPage(item as number)}
                       aria-label={`Page ${item}`}
                       aria-current={item === page ? "page" : undefined}
-                      className={`min-w-[2.25rem] rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+                      className={`min-w-10 rounded-lg px-2 py-2.5 text-sm font-semibold transition-colors sm:min-w-[2.25rem] sm:px-3 sm:py-2 ${
                         item === page
                           ? "bg-brand text-zinc-900 shadow-sm"
                           : "text-zinc-600 hover:bg-zinc-100"
@@ -231,7 +232,7 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
               <button
                 onClick={() => goToPage(page + 1)}
                 disabled={page === totalPages}
-                className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-500 transition-colors hover:bg-zinc-100 disabled:pointer-events-none disabled:opacity-30"
+                className="whitespace-nowrap rounded-lg px-2 py-2.5 text-sm font-semibold text-zinc-500 transition-colors hover:bg-zinc-100 disabled:pointer-events-none disabled:opacity-30 sm:px-3 sm:py-2"
               >
                 Next<span aria-hidden="true"> →</span>
               </button>

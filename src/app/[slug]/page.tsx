@@ -57,9 +57,9 @@ export default async function BlogPostPage({
             aria-label="Breadcrumb"
             className="mb-5 flex items-center justify-center gap-2 text-xs font-medium text-white/75"
           >
-            <Link href="/" className="hover:text-white">Home</Link>
+            <Link href="/" className="-my-3 inline-block py-3 hover:text-white">Home</Link>
             <span aria-hidden>/</span>
-            <Link href="/blog" className="hover:text-white">Blog</Link>
+            <Link href="/blog" className="-my-3 inline-block py-3 hover:text-white">Blog</Link>
             <span aria-hidden>/</span>
             <span className="text-white" aria-current="page">{post.category}</span>
           </nav>
@@ -142,7 +142,7 @@ export default async function BlogPostPage({
                 </Link>
                 <Link
                   href="/pricing"
-                  className="text-sm font-bold text-white/70 hover:text-white"
+                  className="inline-flex min-h-11 items-center text-sm font-bold text-white/70 hover:text-white"
                 >
                   See pricing &rarr;
                 </Link>
@@ -192,7 +192,7 @@ export default async function BlogPostPage({
           <AnimatedSection delay={0.25} className="mt-10">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-sm font-bold text-brand-ink hover:underline"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-ink hover:underline"
             >
               <svg className="h-4 w-4 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />

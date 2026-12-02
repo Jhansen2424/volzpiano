@@ -71,7 +71,7 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 z-40 w-full backdrop-blur-md border-b border-white/10" style={{ background: "linear-gradient(135deg, rgba(26,16,53,0.9) 0%, rgba(45,27,105,0.9) 50%, rgba(99,67,212,0.9) 100%)" }}>
       {/* ── Scholarship banner ── */}
       <div className="w-full bg-accent text-white border-b border-white/10">
-        <p className="mx-auto flex max-w-[90rem] items-center justify-center gap-2 px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-wider sm:text-xs">
+        <p className="mx-auto flex max-w-[90rem] items-center justify-center gap-2 px-4 py-1.5 text-center text-xs font-bold uppercase tracking-wider">
           <svg className="h-3.5 w-3.5 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
             <path fillRule="evenodd" d="M10 1l2.928 5.934 6.546.952-4.737 4.617 1.118 6.515L10 15.897l-5.855 3.121 1.118-6.515L.526 7.886l6.546-.952L10 1z" clipRule="evenodd" />
           </svg>
@@ -176,7 +176,7 @@ export default function Navbar() {
           ref={menuButtonRef}
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
-          className="ml-auto lg:hidden text-white p-2 -m-2"
+          className="ml-auto lg:hidden text-white p-2.5 -m-2.5"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
@@ -194,18 +194,18 @@ export default function Navbar() {
       {/* Mobile menu */}
       {menuOpen && (
         <div id="mobile-menu" className="border-t border-white/10 px-6 pb-6 pt-4 lg:hidden" style={{ background: "linear-gradient(135deg, rgba(26,16,53,0.97) 0%, rgba(45,27,105,0.97) 50%, rgba(99,67,212,0.97) 100%)" }}>
-          <nav aria-label="Mobile" className="flex flex-col gap-4">
+          <nav aria-label="Mobile" className="flex flex-col">
             <Link
               href="/"
               aria-current={current("/")}
               onClick={() => setMenuOpen(false)}
-              className={`text-sm font-semibold uppercase tracking-wider ${
+              className={`flex min-h-11 items-center text-sm font-semibold uppercase tracking-wider ${
                 pathname === "/" ? "text-brand" : "text-white/70"
               }`}
             >
               Home
             </Link>
-            <span className="text-xs font-bold uppercase tracking-widest text-white/70 mt-2">
+            <span className="mt-2 flex min-h-9 items-center text-xs font-bold uppercase tracking-widest text-white/70">
               Volz Method
             </span>
             {volzMethodLinks.map((link) => (
@@ -214,7 +214,7 @@ export default function Navbar() {
                 href={link.href}
                 aria-current={current(link.href)}
                 onClick={() => setMenuOpen(false)}
-                className={`pl-3 text-sm font-semibold uppercase tracking-wider ${
+                className={`flex min-h-11 items-center pl-3 text-sm font-semibold uppercase tracking-wider ${
                   pathname === link.href ? "text-brand" : "text-white/70"
                 }`}
               >
@@ -227,7 +227,7 @@ export default function Navbar() {
                 href={link.href}
                 aria-current={current(link.href)}
                 onClick={() => setMenuOpen(false)}
-                className={`text-sm font-semibold uppercase tracking-wider ${
+                className={`flex min-h-11 items-center text-sm font-semibold uppercase tracking-wider ${
                   pathname === link.href ? "text-brand" : "text-white/70"
                 }`}
               >
@@ -237,7 +237,7 @@ export default function Navbar() {
             <Link
               href="/schedule-call"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 inline-block rounded-full bg-cta px-6 py-2.5 text-center text-sm font-bold text-white"
+              className="mt-4 inline-block rounded-full bg-cta px-6 py-3 text-center text-sm font-bold text-white"
             >
               Schedule a Call
             </Link>
