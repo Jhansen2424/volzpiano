@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
 import { getPostBySlug } from "@/lib/blog";
+import { FOUNDER_REF } from "@/lib/founder";
 
 /**
  * Duplicate WordPress imports: these "-2" URLs are near-identical copies of the
@@ -81,11 +82,8 @@ export default async function BlogPostLayout({
     image: post.image ? `${SITE_URL}${post.image}` : undefined,
     datePublished: post.dateIso || undefined,
     dateModified: post.dateIso || undefined,
-    author: {
-      "@type": "Organization",
-      name: "Volz Method Piano Lessons",
-      url: SITE_URL,
-    },
+    // Mike asked (Dec 2, 2026) to be named as the author of his blog posts.
+    author: FOUNDER_REF,
     publisher: {
       "@type": "Organization",
       name: "Volz Method Piano Lessons",

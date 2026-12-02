@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { OG_IMAGES } from "@/lib/site";
+import { FOUNDER_REF } from "@/lib/founder";
 
 const TITLE = "Piano Lessons vs. Piano Apps: What Actually Works for Kids?";
 const DESCRIPTION =
@@ -34,11 +35,7 @@ const articleJsonLd = {
   "@type": "Article",
   headline: TITLE,
   description: DESCRIPTION,
-  author: {
-    "@type": "Organization",
-    name: "Volz Method Piano Lessons",
-    url: "https://www.volzpiano.com",
-  },
+  author: FOUNDER_REF,
   publisher: {
     "@type": "Organization",
     name: "Volz Method Piano Lessons",

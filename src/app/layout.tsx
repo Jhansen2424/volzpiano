@@ -8,6 +8,7 @@ import Footer from "./components/Footer";
 import { MOTION_INIT_SCRIPT } from "@/lib/motion-init";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { SERVICE_AREAS } from "@/lib/areas";
+import { FOUNDER_REF, FOUNDING_YEAR } from "@/lib/founder";
 import {
   SITE_URL,
   OG_IMAGE,
@@ -98,6 +99,8 @@ export default function RootLayout({
     alternateName: "Volz Piano",
     url: SITE_URL,
     logo: `${SITE_URL}/icon.svg`,
+    foundingDate: FOUNDING_YEAR,
+    founder: FOUNDER_REF,
     image: `${SITE_URL}${OG_IMAGE.url}`,
     description:
       "In-home piano lessons across Utah. The Volz Method tailors every lesson to how each child naturally learns — reading, composing, hearing, and arranging.",

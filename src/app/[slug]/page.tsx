@@ -5,6 +5,7 @@ import { sanitizePostHtml } from "@/lib/sanitize";
 import AnimatedSection from "@/app/components/AnimatedSection";
 import { SERVICE_AREAS } from "@/lib/areas";
 import { getAllPublishedSlugs, getPostBySlug, getPublishedPosts } from "@/lib/blog";
+import { FOUNDER_NAME } from "@/lib/founder";
 
 // Re-render at most once per hour. Combined with `dynamicParams = true`,
 // scheduled posts go live within an hour of their publishDate without a
@@ -71,9 +72,13 @@ export default async function BlogPostPage({
           >
             {post.title}
           </h1>
-          {post.formattedDate && (
-            <p className="mt-4 text-white/50 text-sm">{post.formattedDate}</p>
-          )}
+          <p className="mt-4 text-sm text-white/60">
+            By{" "}
+            <Link href="/about-us#michael-volz" className="font-semibold text-white/85 hover:text-white hover:underline">
+              {FOUNDER_NAME}
+            </Link>
+            {post.formattedDate && <> &middot; {post.formattedDate}</>}
+          </p>
         </div>
         <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white to-transparent z-[1]" />
       </section>

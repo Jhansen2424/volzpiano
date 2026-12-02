@@ -3,7 +3,7 @@ import { OG_IMAGES } from "@/lib/site";
 
 const TITLE = "About Us";
 const DESCRIPTION =
-  "About Volz Method Piano Lessons — in-home piano teachers serving Utah families with the four-pillar Volz Method.";
+  "Volz Method Piano Lessons was founded in 2018 by Michael Volz, who taught piano privately for 15 years. His teachers drive to Utah families' homes and teach the four-pillar Volz Method.";
 
 export const metadata: Metadata = {
   title: TITLE,

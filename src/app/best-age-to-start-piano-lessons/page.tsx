@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useInView } from "@/lib/use-in-view";
 import { ReactNode } from "react";
 
@@ -265,6 +266,12 @@ export default function BestAgeBlogPost() {
           </h1>
           <p className="mt-6 mx-auto max-w-2xl text-lg text-white/60 sm:text-xl">
             A parent&apos;s complete guide to readiness, timing, and what actually matters.
+          </p>
+          <p className="mt-4 text-sm text-white/60">
+            By{" "}
+            <Link href="/about-us#michael-volz" className="font-semibold text-white/85 hover:text-white hover:underline">
+              Michael Volz
+            </Link>
           </p>
         </div>
         <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white to-transparent z-[2]" />
