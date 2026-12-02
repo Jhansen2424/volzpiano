@@ -46,9 +46,10 @@ export default function AboutUsPage() {
                 <Image
                   src={FOUNDER_PHOTO}
                   alt={`${FOUNDER_NAME}, founder of Volz Method Piano Lessons`}
-                  width={200}
-                  height={200}
-                  className="h-36 w-36 shrink-0 rounded-full object-cover shadow-md"
+                  width={480}
+                  height={480}
+                  sizes="176px"
+                  className="h-40 w-40 shrink-0 rounded-full object-cover shadow-md sm:h-44 sm:w-44"
                 />
                 <div>
                   <h2 id="founder-heading" className="text-2xl font-extrabold text-zinc-900">

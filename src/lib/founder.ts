@@ -15,8 +15,10 @@ export const FOUNDER_ANCHOR = "michael-volz";
 export const FOUNDER_URL = `${SITE_URL}/about-us#${FOUNDER_ANCHOR}`;
 export const FOUNDER_ID = FOUNDER_URL;
 
-/** 200×200 JPEG, the only size he sent. */
-export const FOUNDER_PHOTO = "/michael-volz.jpg";
+/** 480×480 square crop of the portrait from his piano photo shoot (sent Dec 2,
+ *  replacing the small LinkedIn headshot). New filename so image caches can't
+ *  keep serving the old one. */
+export const FOUNDER_PHOTO = "/michael-volz-portrait.jpg";
 
 export const FOUNDER_BIO: string[] = [
   "Michael Volz taught piano privately for 15 years before founding Volz Method Piano Lessons in 2018. A classically trained pianist and accompanist, he began exploring what his students could do beyond reading sheet music. Some could hear a favorite song and pick it out on the keys. Others had a gift for composing their own melodies. Still others excelled at arranging songs, changing the chords or rhythm to make a familiar tune their own. When Michael built lessons around what each student did best, he saw them improve much faster at the piano. That discovery became the foundation of the Volz Method.",
