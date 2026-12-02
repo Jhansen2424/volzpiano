@@ -35,7 +35,7 @@ function JobCard({ job }: { job: JobOpening }) {
       </dl>
       <Link
         href={`/jobs/${job.slug}`}
-        className="mt-4 inline-block text-sm font-bold text-accent underline-offset-4 hover:underline"
+        className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-accent underline-offset-4 hover:underline"
       >
         See job details
         <span className="sr-only">
