@@ -103,19 +103,6 @@ export const JOB_OPENINGS: JobOpening[] = [
     payMax: 40,
     datePosted: "2026-11-13T09:00:00-07:00",
   },
-  // From the owner's Indeed posting, Nov 20 2026: one city, as he asked.
-  {
-    kind: "teacher",
-    slug: "piano-teacher-pleasant-grove-ut",
-    title: "In-Home Piano Teacher",
-    city: "Pleasant Grove",
-    cities: ["Pleasant Grove"],
-    postalCodes: { "Pleasant Grove": "84062" },
-    payMin: 30,
-    payMax: 45,
-    startingStudents: "20 students available starting December 18",
-    datePosted: "2026-11-23T09:00:00-07:00",
-  },
 ];
 
 export const TEACHER_JOBS = JOB_OPENINGS.filter((j): j is TeacherJob => j.kind === "teacher");
@@ -131,7 +118,7 @@ export const DRIVING =
   "Drive time between homes varies, so we can't promise an exact number, but we keep each teacher within a small set of nearby cities so drives stay reasonable. You work with your families on lesson times that make your route efficient.";
 
 export const PERKS = [
-  "Paid training in the Volz Method over your first three months, including composing, arranging, ear training and jazz improv",
+  "Three months of paid training in the Volz Method, including composing, arranging, ear training and jazz improv",
   "A free digital piano for home use, or a $200 sign-on bonus if you already have one",
   "A teaching mentor for real-time help, plus ongoing skill-building support",
   "Free VASA gym membership",

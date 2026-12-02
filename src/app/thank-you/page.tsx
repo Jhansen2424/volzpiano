@@ -210,14 +210,7 @@ export default function ThankYouPage() {
               Need to reach us before then?
             </h3>
             <p className="text-zinc-600">
-              Call or text us at{" "}
-              <a
-                href="tel:+13854820122"
-                className="font-semibold text-accent hover:underline"
-              >
-                385-482-0122
-              </a>
-              , or email{" "}
+              Email us at{" "}
               <a
                 href="mailto:support@volzpiano.com"
                 className="font-semibold text-accent hover:underline"

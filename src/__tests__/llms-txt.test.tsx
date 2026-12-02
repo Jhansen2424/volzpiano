@@ -8,7 +8,7 @@
  */
 import * as fs from "fs";
 import * as path from "path";
-import { PHONE_E164, RATING, REVIEW_COUNT, SITE_URL } from "@/lib/site";
+import { RATING, REVIEW_COUNT, SITE_URL } from "@/lib/site";
 
 const ROOT = path.join(__dirname, "..", "..");
 const llms = fs.readFileSync(path.join(ROOT, "public", "llms.txt"), "utf8");
@@ -18,11 +18,14 @@ describe("llms.txt", () => {
     expect(llms).toContain(`${RATING} stars from ${REVIEW_COUNT} Google reviews`);
   });
 
-  it("lists the business phone the schema declares", () => {
-    // +13854820122 -> (385) 482-0122
-    const digits = PHONE_E164.replace(/^\+1/, "");
-    const pretty = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
-    expect(llms).toContain(pretty);
+  // Owner's answers, Dec 2, 2026: Utah only, books and recital fees are extra,
+  // and never say when a new teacher gives their first lesson.
+  it("states the owner's confirmed facts", () => {
+    expect(llms).not.toMatch(/utah (and|or) idaho/i);
+    expect(llms).toContain("We don't teach in Idaho");
+    expect(llms).toContain("Books and recital fees are separate from tuition");
+    expect(llms).toContain("$29–$52 per student for a 30-minute lesson");
+    expect(llms).not.toMatch(/as they begin teaching|first lesson|within a week/i);
   });
 
   it("only links to pages that exist", () => {

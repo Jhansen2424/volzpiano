@@ -8,7 +8,7 @@ import {
   TrustBar,
 } from "../_components/sections";
 import SocialProof from "../_components/SocialProof";
-import { BookButton, CallLink, Stars } from "../_components/ui";
+import { BookButton, Stars } from "../_components/ui";
 import { PRICE, RATING, REVIEW_COUNT, SERVICE_AREA } from "../_components/lpData";
 import LpAnalytics from "../_components/LpAnalytics";
 import CityText from "../_components/CityText";
@@ -16,14 +16,10 @@ import PlayableKeyboard from "../_components/PlayableKeyboard";
 import { FloatingNotes, WaveDivider } from "../_components/Decor";
 
 /**
- * VARIANT C — Variant A plus a visible tap-to-call number. Nothing else differs,
- * so a test against A isolates one question: does showing the phone number
- * bring more total leads (calls + bookings) per visitor?
- *
- * Why test it: Google/Ipsos (2013) found local-service searchers the most
- * likely to call (69%), and 47% said they look elsewhere when no number is
- * shown. The phone was removed from these pages at the client's request, so
- * this runs as a test rather than a site-wide change. See README.md.
+ * VARIANT C — was Variant A plus a visible tap-to-call number. The owner asked
+ * (Dec 2, 2026) that his number stay off the website and ads entirely, so the
+ * number is gone and this page now matches Variant A. It stays live (noindex)
+ * only so any ad still pointing here keeps landing on a working page.
  */
 export const metadata: Metadata = {
   // `absolute` because this title already carries the brand — without it the
@@ -46,7 +42,7 @@ const BENEFITS = [
   },
   {
     title: "One teacher your child bonds with",
-    body: "The same friendly face every week — someone who gets to know your child, trained in the Volz Method over their first three months of teaching.",
+    body: "The same friendly face every week — someone who gets to know your child, trained for three months in the Volz Method.",
   },
   {
     title: "Flexible, month-to-month",
@@ -119,7 +115,6 @@ export default function VariantCInHomeCall() {
               style={{ animation: "fadeSlideIn 0.6s ease-out 0.32s both" }}
             >
               <BookButton label="Book My Free Call" source="hero" />
-              <CallLink />
             </div>
           </div>
 
@@ -162,9 +157,6 @@ export default function VariantCInHomeCall() {
       <OfferCard />
       <SocialProof />
       <BookingSection />
-      <p className="bg-blush pt-10 text-center text-zinc-700">
-        Prefer to talk now? <CallLink muted className="ml-1" />
-      </p>
       <Faq group="logistics" />
     </main>
   );

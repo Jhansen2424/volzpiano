@@ -205,8 +205,7 @@ export default function VariantBKidsLove() {
         <div className="mx-auto max-w-3xl px-6 text-center">
           <p className="text-xl font-semibold leading-relaxed text-zinc-800 sm:text-2xl">
             Every Volz Method teacher trains for{" "}
-            <span className="text-accent">three months</span> in the method as
-            they begin teaching.
+            <span className="text-accent">three months</span> in the method.
           </p>
         </div>
       </section>

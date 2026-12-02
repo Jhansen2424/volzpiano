@@ -2,7 +2,7 @@
  * Shared facts + content for every PPC landing page under /lp.
  *
  * Everything a landing page needs to say lives here so all variants stay
- * factually consistent (price, phone, reviews, offer mechanics). To spin up a
+ * factually consistent (price, reviews, offer mechanics). To spin up a
  * new A/B variant, build a new page under /lp/<slug> that composes the shared
  * _components with a different hero + section order — never fork these facts.
  */
@@ -15,9 +15,6 @@ import { RATING, REVIEW_COUNT } from "@/lib/site";
  *  conversion. */
 export const CALENDLY_URL =
   "https://calendly.com/volz-method-sales/piano_lessons_phone_consultation";
-
-export const PHONE_DISPLAY = "385-482-0122";
-export const PHONE_HREF = "tel:+13854820122";
 
 export const PRICE = "$29–$52";
 export const PRICE_UNIT = "per half hour";
@@ -111,7 +108,7 @@ export const FAQS: { q: string; a: string; group: FaqGroup }[] = [
   },
   {
     q: "How do you choose your teachers?",
-    a: "Every Volz Method teacher goes through three months of Volz Method training as they begin teaching, and your child keeps the same teacher every week — someone who really gets to know them. Want the details on how we select and match teachers to your family? Just ask on your free call.",
+    a: "Every Volz Method teacher goes through three months of Volz Method training, and your child keeps the same teacher every week — someone who really gets to know them. Want the details on how we select and match teachers to your family? Just ask on your free call.",
     group: "method",
   },
   {

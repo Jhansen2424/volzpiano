@@ -41,7 +41,7 @@ const BENEFITS = [
   },
   {
     title: "One teacher your child bonds with",
-    body: "The same friendly face every week — someone who gets to know your child, trained in the Volz Method over their first three months of teaching.",
+    body: "The same friendly face every week — someone who gets to know your child, trained for three months in the Volz Method.",
   },
   {
     title: "Flexible, month-to-month",

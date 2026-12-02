@@ -101,8 +101,8 @@ export default function AreasWeServePage() {
           same piano they practice on every day, so what they work on in the lesson carries straight over to practice.
         </p>
         <p>
-          Your child keeps the same teacher every week. Each teacher trains for three months in the Volz Method as
-          they begin, and every lesson is shaped around how your child learns. Read more about the{" "}
+          Your child keeps the same teacher every week. Each teacher trains for three months in the Volz Method, and
+          every lesson is shaped around how your child learns. Read more about the{" "}
           <Link href="/the-hidden-benefits-of-piano-lessons-in-your-own-home" className={link}>
             benefits of lessons in your own home
           </Link>{" "}

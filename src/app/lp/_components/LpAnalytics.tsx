@@ -42,7 +42,7 @@ export default function LpAnalytics({
       track("lp_engaged_time", { lp_variant: variant, seconds });
     };
 
-    // One delegated listener captures every booking/call CTA on the page —
+    // One delegated listener captures every booking CTA on the page —
     // hero, sticky bar, offer card, and each interactive module — reading its
     // `data-cta` source so we can see which element drives the conversion.
     const onClick = (e: MouseEvent) => {
@@ -50,12 +50,11 @@ export default function LpAnalytics({
       const a = target?.closest?.("a");
       if (!a) return;
       const href = a.getAttribute("href") || "";
-      const isBook = href === "#book";
-      const isCall = href.startsWith("tel:");
-      if (!isBook && !isCall) return;
+      // Booking is the only CTA: the owner keeps his phone number off the site.
+      if (href !== "#book") return;
       track("lp_cta_click", {
         lp_variant: variant,
-        kind: isCall ? "call" : "book",
+        kind: "book",
         source: a.getAttribute("data-cta") || "generic",
         detail: a.getAttribute("data-cta-detail") || undefined,
       });

@@ -4,7 +4,7 @@
  * Score and lower bounce).
  */
 import Link from "next/link";
-import { CALENDLY_URL, PHONE_DISPLAY, PHONE_HREF } from "./lpData";
+import { CALENDLY_URL } from "./lpData";
 import MotionToggle from "@/app/components/MotionToggle";
 
 /** Five amber stars — the brand's review accent color. */
@@ -91,23 +91,6 @@ export function BookButton({
     >
       {label}
       <ChipIcon name="arrow" className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
-    </a>
-  );
-}
-
-/** Secondary path: tap-to-call. The conversion here is literally a phone
- *  consult, so a visible phone number is a real second conversion route. */
-export function CallLink({ className = "", muted = false }: { className?: string; muted?: boolean }) {
-  return (
-    <a
-      href={PHONE_HREF}
-      data-cta="call_link"
-      className={`inline-flex items-center gap-2 font-semibold transition-colors ${
-        muted ? "text-zinc-700 hover:text-zinc-900" : "text-white/80 hover:text-white"
-      } ${className}`}
-    >
-      <ChipIcon name="phone" className="h-4 w-4" />
-      Call {PHONE_DISPLAY}
     </a>
   );
 }

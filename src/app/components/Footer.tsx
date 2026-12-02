@@ -94,6 +94,12 @@ export default function Footer() {
                 Areas We Serve
               </Link>
               <Link
+                href="/our-teachers"
+                className="text-sm text-white/70 transition-colors duration-200 hover:text-white"
+              >
+                Our Teachers
+              </Link>
+              <Link
                 href="/privacy-policy-2"
                 className="text-sm text-white/70 transition-colors duration-200 hover:text-white"
               >

@@ -248,10 +248,6 @@ export default function PrivacyPolicyPage() {
               </p>
               <ul className="list-disc pl-6 my-4 space-y-1">
                 <li>
-                  Phone:{" "}
-                  <a href="tel:+13854820122">385-482-0122</a>
-                </li>
-                <li>
                   Email:{" "}
                   <a href="mailto:support@volzpiano.com">
                     support@volzpiano.com
@@ -290,10 +286,6 @@ export default function PrivacyPolicyPage() {
                   <a href="mailto:support@volzpiano.com">
                     support@volzpiano.com
                   </a>
-                </li>
-                <li>
-                  Phone:{" "}
-                  <a href="tel:+13854820122">385-482-0122</a>
                 </li>
                 <li>
                   Website:{" "}

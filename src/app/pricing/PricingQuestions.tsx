@@ -21,8 +21,9 @@ export default function PricingQuestions() {
         </h2>
         <div className="mt-6 space-y-5 text-lg leading-relaxed text-zinc-700">
           <p>
-            A 30-minute Volz Method lesson in your home costs $29–$52. Your exact price depends on your city and how
-            many students are in your home, and families with more than one student get a multi-student discount.
+            A 30-minute Volz Method lesson in your home costs $29–$52 per student. Your exact price depends on your city
+            and how many students are in your home, and families with more than one student get a multi-student
+            discount. Books and recital fees are separate from tuition.
           </p>
           <p>Every lesson includes:</p>
           <ul className="list-disc space-y-2 pl-6">

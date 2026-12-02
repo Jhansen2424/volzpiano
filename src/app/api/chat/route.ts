@@ -34,7 +34,7 @@ HOW TO GET STARTED:
 - We answer questions, give an accurate price quote (we need city and number of students), and if ready, sign the family up
 
 TEACHERS:
-- All Volz Method teachers are trained for 3 months in the Volz Method as they begin teaching
+- All Volz Method teachers are trained for 3 months in the Volz Method (never say when a teacher gives their first lesson)
 - Teachers are dedicated instructors in each geographic area so they can drive to students
 
 THE VOLZ METHOD — 4 PILLARS:

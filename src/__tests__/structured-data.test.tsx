@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { PHONE_E164, RATING, REVIEW_COUNT } from "@/lib/site";
+import { RATING, REVIEW_COUNT } from "@/lib/site";
 
 const SRC_DIR = path.join(process.cwd(), "src");
 
@@ -38,9 +38,8 @@ describe("Root layout JSON-LD (Organization)", () => {
     expect(src).not.toContain("Idaho");
   });
 
-  it("declares the business phone in E.164 form", () => {
-    expect(src).toMatch(/telephone:\s*PHONE_E164/);
-    expect(PHONE_E164).toBe("+13854820122");
+  it("declares no phone number (owner keeps his number off the site)", () => {
+    expect(src).not.toMatch(/telephone/);
   });
 
   it("priceRange uses $29–$52", () => {

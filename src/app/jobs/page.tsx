@@ -8,7 +8,7 @@ export default function JobsPage() {
       badge="Careers"
       title="Teach With"
       highlight="Volz Piano"
-      description="We hire dedicated piano teachers in each geographic area we serve. Every Volz Method teacher is trained for three months in the method as they begin teaching."
+      description="We hire dedicated piano teachers in each geographic area we serve. Every Volz Method teacher is trained for three months in the method."
       primaryCta={{
         href: APPLY_URL,
         label: "Apply to Teach",

@@ -61,11 +61,11 @@ export const RATING = "4.9";
 export const REVIEW_COUNT = "140";
 
 /**
- * Business phone (sales line), as shown on /thank-you, the privacy policy and
- * the landing pages. Declared in the LocalBusiness JSON-LD so Google can tie
- * the number to the business.
+ * No phone number, anywhere. The owner asked (Dec 2, 2026) that his number stay
+ * off the website, ads and public listings, so families book a free call or
+ * email support@volzpiano.com instead. src/__tests__/no-phone-number.test.tsx
+ * fails the build if a number creeps back in.
  */
-export const PHONE_E164 = "+13854820122";
 
 /**
  * GA4 measurement ID, e.g. "G-ABC1234567".

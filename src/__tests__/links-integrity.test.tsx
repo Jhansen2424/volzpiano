@@ -20,6 +20,7 @@ const VALID_ROUTES = [
   "/privacy-policy-2",
   "/accessibility",
   "/about-us",
+  "/our-teachers",
   "/contact-us",
   "/jobs",
   "/teaching-positions",

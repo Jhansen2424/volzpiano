@@ -115,7 +115,7 @@ export default function SocialProof({
 
         <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-zinc-500">
           Your child keeps the same teacher every week &mdash; someone who trains
-          in the Volz Method over their first three months of teaching.
+          for three months in the Volz Method.
         </p>
       </div>
     </section>
