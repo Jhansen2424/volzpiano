@@ -64,8 +64,11 @@ describe("permanent redirects", () => {
     for (const slug of consolidated) expect({ slug, isPost: allPostSlugs.has(slug) }).toEqual({ slug, isPost: true });
   });
 
-  it("cover all 23 legacy WordPress city pages", () => {
-    expect(Object.keys(LEGACY_CITY_REDIRECTS)).toHaveLength(23);
+  // 23 legacy WordPress city URLs: 22 redirect to their county page, and
+  // /piano-lessons-south-jordan-ut is a live city page again (Dec 2026).
+  it("cover the 22 legacy WordPress city pages that don't have their own page", () => {
+    expect(Object.keys(LEGACY_CITY_REDIRECTS)).toHaveLength(22);
+    expect(LEGACY_CITY_REDIRECTS).not.toHaveProperty("piano-lessons-south-jordan-ut");
   });
 
   it("hide consolidated posts from the blog index and related posts", () => {

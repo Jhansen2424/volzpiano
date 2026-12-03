@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LandingPage, { LandingSection } from "@/app/components/landing/LandingPage";
 import { SERVICE_AREAS } from "@/lib/areas";
+import { cityPageFor } from "@/lib/cities";
 import { OG_IMAGES } from "@/lib/site";
 import { FAQS } from "@/app/lp/_components/lpData";
 
@@ -74,7 +75,23 @@ export default function AreasWeServePage() {
                   {area.zones.map((zone) => (
                     <li key={zone.name}>
                       <p className="text-sm font-semibold uppercase tracking-wide text-zinc-600">{zone.name}</p>
-                      <p className="mt-1 text-zinc-800">{zone.cities.join(", ")}</p>
+                      <p className="mt-1 text-zinc-800">
+                        {zone.cities.map((city, i) => {
+                          const page = cityPageFor(city);
+                          return (
+                            <span key={city}>
+                              {i > 0 && ", "}
+                              {page ? (
+                                <Link href={`/${page.slug}`} className="font-semibold text-brand-ink underline underline-offset-2 hover:no-underline">
+                                  {city}
+                                </Link>
+                              ) : (
+                                city
+                              )}
+                            </span>
+                          );
+                        })}
+                      </p>
                     </li>
                   ))}
                 </ul>

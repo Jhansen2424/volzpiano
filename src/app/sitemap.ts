@@ -3,6 +3,7 @@ import blogSlugs from "../blog-slugs.json";
 import { SITE_URL } from "@/lib/site";
 import { getPublishedPosts } from "@/lib/blog";
 import { SERVICE_AREAS } from "@/lib/areas";
+import { CITY_PAGES } from "@/lib/cities";
 import { REDIRECTED_SLUGS } from "@/lib/redirects";
 import { JOB_OPENINGS } from "@/lib/jobs";
 
@@ -27,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/areas-we-serve`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     ...SERVICE_AREAS.map((a) => ({
       url: `${SITE_URL}/${a.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+    ...CITY_PAGES.map((c) => ({
+      url: `${SITE_URL}/${c.slug}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.9,

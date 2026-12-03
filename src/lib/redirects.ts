@@ -30,7 +30,7 @@ export const LEGACY_CITY_REDIRECTS: Record<string, string> = {
   "piano-lessons-riverton-ut": SALT_LAKE,
   "piano-lessons-salt-lake-city-ut": SALT_LAKE,
   "piano-lessons-sandy-ut": SALT_LAKE,
-  "piano-lessons-south-jordan-ut": SALT_LAKE,
+  // "piano-lessons-south-jordan-ut" is a live city page again (Dec 2026), so it no longer redirects.
   "piano-lessons-west-jordan-ut": SALT_LAKE,
   "alpine-ut-piano-lessons": UTAH_COUNTY,
   "american-fork-ut-piano-lessons": UTAH_COUNTY,

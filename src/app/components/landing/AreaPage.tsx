@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getArea, SERVICE_AREAS, type ServiceArea } from "@/lib/areas";
+import { cityPageFor } from "@/lib/cities";
 import { OG_IMAGES } from "@/lib/site";
 import { FAQS } from "@/app/lp/_components/lpData";
 import LandingPage, { LandingSection } from "./LandingPage";
@@ -78,7 +79,13 @@ export default function AreaPage({ slug }: { slug: string }) {
                       <svg className="h-4 w-4 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                       </svg>
-                      {city}
+                      {cityPageFor(city) ? (
+                        <Link href={`/${cityPageFor(city)!.slug}`} className="font-semibold text-brand-ink underline underline-offset-2 hover:no-underline">
+                          {city}
+                        </Link>
+                      ) : (
+                        city
+                      )}
                     </li>
                   ))}
                 </ul>
