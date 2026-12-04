@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import UtahCallout from "@/app/components/UtahCallout";
 import { useInView } from "@/lib/use-in-view";
 import { useEffect, useRef, ReactNode } from "react";
 
@@ -229,6 +230,8 @@ export default function MotivationBlogPost() {
               This is the single most common concern parents bring to our teachers at Volz Method. &ldquo;My kid loved piano at first, but now getting them to practice is a battle.&rdquo; We hear it every week. And after working with hundreds of families across Utah, we&apos;ve learned that the real issue is almost always a mismatch between the teaching approach and the child — not a lack of discipline or interest.
             </p>
           </AnimatedSection>
+
+          <UtahCallout />
 
           <SectionHeading>Why Most Practice Battles Happen (It&apos;s Not Laziness)</SectionHeading>
           <AnimatedSection delay={0.1}>

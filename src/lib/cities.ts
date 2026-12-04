@@ -19,6 +19,8 @@ export type CityPage = {
   areaSlug: string;
   /** Teacher featured on the page (slug in src/lib/teachers.ts). */
   teacherSlug: string;
+  /** Closest cities the same teacher covers, for the short answer (max 4). */
+  neighbors: string[];
   metaTitle: string;
   metaDescription: string;
   heroLine: string;
@@ -36,6 +38,7 @@ export const CITY_PAGES: CityPage[] = [
     county: "Salt Lake County",
     areaSlug: "piano-lessons-salt-lake-county",
     teacherSlug: "ava-collette",
+    neighbors: ["Riverton", "West Jordan", "Herriman", "Bluffdale"],
     metaTitle: "South Jordan Piano Lessons | We Drive to You | Volz Piano",
     metaDescription:
       "A Volz Method piano teacher drives to your house in South Jordan and nearby Riverton, Herriman, Bluffdale and West Jordan. From $29 per half hour.",
@@ -71,6 +74,7 @@ export const CITY_PAGES: CityPage[] = [
     county: "Davis County",
     areaSlug: "piano-lessons-davis-county",
     teacherSlug: "mason-hare",
+    neighbors: ["Kaysville", "Centerville", "Fruit Heights", "Bountiful"],
     metaTitle: "Farmington, UT Piano Lessons | We Drive to You | Volz Piano",
     metaDescription:
       "A Volz Method piano teacher drives to your house in Farmington and nearby Kaysville, Centerville, Fruit Heights and Layton. From $29 per half hour.",

@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { RATING, REVIEW_COUNT } from "@/lib/site";
+import { PRICING_FAQS } from "@/app/pricing/pricingFaqs";
 
 const SRC_DIR = path.join(process.cwd(), "src");
 
@@ -87,9 +88,19 @@ describe("How It Works layout JSON-LD (FAQPage + Service)", () => {
     expect(src).toMatch(/faqJsonLd\s*=\s*\{[\s\S]*?"@type":\s*"FAQPage"/);
   });
 
-  it("FAQ has at least 5 questions", () => {
-    const faqMatches = src.match(/"@type":\s*"Question"/g) || [];
-    expect(faqMatches.length).toBeGreaterThanOrEqual(5);
+  it("FAQ has at least 5 questions, built from the list the page renders", () => {
+    expect(PRICING_FAQS.length).toBeGreaterThanOrEqual(5);
+    expect(src).toMatch(/mainEntity:\s*PRICING_FAQS\.map/);
+  });
+
+  // Google requires FAQ markup to match the visible page: every question is
+  // either answered in its own section or rendered in the FAQ list.
+  it("shows every marked-up question on the page", () => {
+    const page = read("app/pricing/PricingQuestions.tsx");
+    expect(page).toMatch(/PRICING_FAQS\.filter\(\(f\) => f\.onPage === "list"\)/);
+    for (const f of PRICING_FAQS.filter((x) => x.onPage === "section")) {
+      expect(page).toContain(f.q);
+    }
   });
 
   it("FAQ answers reference the $29 and $52 price endpoints", () => {
@@ -98,7 +109,7 @@ describe("How It Works layout JSON-LD (FAQPage + Service)", () => {
   });
 
   it("FAQ mentions the Utah Fits All Scholarship", () => {
-    expect(src).toContain("Utah Fits All Scholarship");
+    expect(PRICING_FAQS.some((f) => f.a.includes("Utah Fits All Scholarship"))).toBe(true);
   });
 
   it("Service block has @type Service with AggregateOffer 29/52", () => {

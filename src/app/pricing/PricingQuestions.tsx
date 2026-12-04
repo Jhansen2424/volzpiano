@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PRICING_FAQS } from "./pricingFaqs";
 
 /**
  * Answers the price questions Google shows for local piano-lesson searches
@@ -66,6 +67,17 @@ export default function PricingQuestions() {
             .
           </p>
         </div>
+
+        {/* The rest of the questions in the page's FAQPage markup (pricingFaqs.ts). */}
+        <h3 className="mt-12 text-2xl font-bold text-zinc-900">More questions about lessons and pricing</h3>
+        <dl className="mt-4 divide-y divide-[#ecdfce] rounded-2xl border border-[#ecdfce] bg-white">
+          {PRICING_FAQS.filter((f) => f.onPage === "list").map((f) => (
+            <div key={f.q} className="p-5 sm:p-6">
+              <dt className="text-lg font-bold text-zinc-900">{f.q}</dt>
+              <dd className="mt-2 text-lg leading-relaxed text-zinc-700">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

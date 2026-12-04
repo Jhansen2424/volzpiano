@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import UtahCallout from "@/app/components/UtahCallout";
 import { useInView } from "@/lib/use-in-view";
 import { ReactNode } from "react";
 
@@ -289,6 +290,8 @@ export default function BestAgeBlogPost() {
               As in-home piano teachers who work with families across Utah every day, we see firsthand what makes a child thrive at the keyboard. Some 5-year-olds take to it immediately. Some 7-year-olds need a different approach before things click. The age on the birthday cake is only part of the story.
             </p>
           </AnimatedSection>
+
+          <UtahCallout />
 
           <SectionHeading>The Readiness Signs That Matter More Than Age</SectionHeading>
           <AnimatedSection delay={0.1}>

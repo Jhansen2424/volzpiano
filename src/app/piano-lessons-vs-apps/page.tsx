@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import UtahCallout from "@/app/components/UtahCallout";
 import { useInView } from "@/lib/use-in-view";
 import { useEffect, useRef, ReactNode } from "react";
 
@@ -349,6 +350,8 @@ export default function AppsVsLessonsBlogPost() {
               So do kids actually need a real teacher anymore? <strong className="text-zinc-900">The short answer is yes — but apps have a role too.</strong> This isn&apos;t a hit piece on piano apps. It&apos;s an honest look at what each option does well, where each falls short, and how to make the right choice for your family.
             </p>
           </AnimatedSection>
+
+          <UtahCallout />
 
           <SectionHeading>What Piano Apps Do Well</SectionHeading>
           <AnimatedSection delay={0.1}>

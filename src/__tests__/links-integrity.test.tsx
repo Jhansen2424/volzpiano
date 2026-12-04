@@ -181,7 +181,8 @@ describe("Dynamic [slug] blog route checks", () => {
   it("the dynamic [slug] route sanitizes blog content", () => {
     const pagePath = path.join(SRC_DIR, "[slug]", "page.tsx");
     const content = fs.readFileSync(pagePath, "utf-8");
-    expect(content).toContain("sanitizePostHtml(post.content)");
+    // Content is paragraph-fixed (autop) and then sanitized before rendering.
+    expect(content).toMatch(/sanitizePostHtml\((autoParagraphs\()?post\.content\)?\)/);
   });
 
   it("blog-posts.json content has no leftover HTML comments", () => {

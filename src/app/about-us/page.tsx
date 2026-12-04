@@ -10,6 +10,7 @@ import {
   FOUNDER_PHOTO,
   FOUNDER_QUOTE,
   FOUNDING_YEAR,
+  ORG_SUMMARY,
 } from "@/lib/founder";
 
 export default function AboutUsPage() {
@@ -26,7 +27,8 @@ export default function AboutUsPage() {
         description={`Founded in ${FOUNDING_YEAR} by ${FOUNDER_NAME}, Volz Method Piano Lessons sends teachers to homes across Utah and tailors every lesson to how your child naturally learns.`}
         body={
           <div className="prose prose-zinc max-w-none">
-            <p className="text-zinc-600 leading-relaxed">
+            <p className="text-lg leading-relaxed text-zinc-800">{ORG_SUMMARY}</p>
+            <p className="text-zinc-600 leading-relaxed mt-4">
               We started Volz Piano because we believe there&apos;s no single
               &ldquo;right&rdquo; way to learn music. Some kids thrive on reading
               sheet music. Others learn best by ear, by inventing their own

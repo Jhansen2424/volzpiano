@@ -2,10 +2,12 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { sanitizePostHtml } from "@/lib/sanitize";
+import { autoParagraphs } from "@/lib/autop";
 import AnimatedSection from "@/app/components/AnimatedSection";
 import { SERVICE_AREAS } from "@/lib/areas";
 import { getAllPublishedSlugs, getPostBySlug, getPublishedPosts } from "@/lib/blog";
 import { FOUNDER_NAME } from "@/lib/founder";
+import UtahCallout, { splitAfterIntro } from "@/app/components/UtahCallout";
 
 // Re-render at most once per hour. Combined with `dynamicParams = true`,
 // scheduled posts go live within an hour of their publishDate without a
@@ -31,7 +33,9 @@ export default async function BlogPostPage({
 
   // Sanitize server-side before rendering. sanitize-html is bundled normally;
   // see src/lib/sanitize.ts for why this route must not depend on jsdom.
-  const sanitizedHtml = sanitizePostHtml(post.content);
+  const sanitizedHtml = sanitizePostHtml(autoParagraphs(post.content));
+  // The Utah box goes after the opening paragraph(s), never before them.
+  const split = splitAfterIntro(sanitizedHtml);
 
   // Related posts for internal linking — prefer the same category, then fill
   // with the most recent others. Every post (including the legacy imports that
@@ -116,8 +120,20 @@ export default async function BlogPostPage({
                 prose-ul:text-zinc-600 prose-ol:text-zinc-600
                 prose-li:marker:text-brand
                 prose-img:rounded-xl prose-img:shadow-md"
-              dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
-            />
+            >
+              {split ? (
+                <>
+                  <div dangerouslySetInnerHTML={{ __html: split[0] }} />
+                  <UtahCallout />
+                  <div dangerouslySetInnerHTML={{ __html: split[1] }} />
+                </>
+              ) : (
+                <>
+                  <UtahCallout />
+                  <div dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
+                </>
+              )}
+            </article>
           </AnimatedSection>
 
           {/* End-of-article CTA — conversion + internal link on every post */}

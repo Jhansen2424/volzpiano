@@ -7,6 +7,7 @@ import { TEACHERS } from "@/lib/teachers";
 import { OG_IMAGES } from "@/lib/site";
 import { FAQS } from "@/app/lp/_components/lpData";
 import LandingPage, { LandingSection } from "./LandingPage";
+import DirectAnswer from "./DirectAnswer";
 
 /** Shared questions every city page answers after its local ones. */
 const SHARED_FAQ_QUESTIONS = ["Is there a contract?", "My child has never played piano. Is that okay?", "What happens on the free call?"];
@@ -60,6 +61,13 @@ export default function CityPage({ slug }: { slug: string }) {
     >
       <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-5xl px-6">
+          <DirectAnswer>
+            Volz Method Piano Lessons sends a teacher to your house in {page.city}, Utah, for weekly private piano
+            lessons. {teacher.name} covers {page.city} and nearby {page.neighbors.slice(0, -1).join(", ")} and{" "}
+            {page.neighbors.at(-1)}.
+            Lessons are $29–$52 per student per half hour, and books and recital fees are separate. Book a free
+            15-minute call to get started.
+          </DirectAnswer>
           <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
             Your teacher in {page.city}
           </h2>

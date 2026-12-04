@@ -5,6 +5,7 @@ import { cityPageFor } from "@/lib/cities";
 import { OG_IMAGES } from "@/lib/site";
 import { FAQS } from "@/app/lp/_components/lpData";
 import LandingPage, { LandingSection } from "./LandingPage";
+import DirectAnswer from "./DirectAnswer";
 
 /** Shared questions every county page answers after its local ones. */
 const SHARED_FAQ_QUESTIONS = [
@@ -61,6 +62,12 @@ export default function AreaPage({ slug }: { slug: string }) {
     >
       <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-5xl px-6">
+          <DirectAnswer>
+            Volz Method Piano Lessons teachers drive to homes in {cities.length} {area.county} cities, including{" "}
+            {cities.slice(0, 4).join(", ")}, for weekly private piano lessons. Lessons are $29–$52 per student per half
+            hour, and books and recital fees are separate. Book a free 15-minute call to check that a teacher can reach
+            you.
+          </DirectAnswer>
           <div className="max-w-3xl">
             <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
               Where our teachers drive in {area.county}
