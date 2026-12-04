@@ -50,7 +50,7 @@ export default function AreasWeServePage() {
       eyebrow="Areas we serve"
       title="Piano Teachers That Come to"
       highlight="Your House"
-      intro="Volz Method teachers drive to homes across Salt Lake, Utah and Davis counties, plus Roy and Hooper in Weber County. Find your city below."
+      intro="Volz Method teachers drive to homes across Salt Lake, Utah and Davis counties, plus the Ogden area in Weber County. Find your city below."
       crumbs={[{ name: "Areas we serve", href: "/areas-we-serve" }]}
       serviceName="In-home piano lessons in Utah"
       areaServed={[

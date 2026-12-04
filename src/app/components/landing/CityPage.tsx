@@ -8,6 +8,7 @@ import { OG_IMAGES } from "@/lib/site";
 import { FAQS } from "@/app/lp/_components/lpData";
 import LandingPage, { LandingSection } from "./LandingPage";
 import DirectAnswer from "./DirectAnswer";
+import TeacherList from "./TeacherList";
 
 /** Shared questions every city page answers after its local ones. */
 const SHARED_FAQ_QUESTIONS = ["Is there a contract?", "My child has never played piano. Is that okay?", "What happens on the free call?"];
@@ -101,6 +102,10 @@ export default function CityPage({ slug }: { slug: string }) {
           <p className="mt-6 text-sm text-zinc-600">
             Which teacher comes to your house depends on your street and your weekly time slot; we confirm it on the free call.
           </p>
+          <TeacherList
+            heading={`Also teaching in ${page.city}`}
+            teachers={TEACHERS.filter((t) => t.slug !== teacher.slug && t.cities.includes(page.city))}
+          />
         </div>
       </section>
 

@@ -26,7 +26,7 @@ export const PRICING_FAQS: PricingFaq[] = [
   },
   {
     q: "Where do your teachers drive?",
-    a: "Our teachers drive to students' homes in Salt Lake, Utah and Davis counties in Utah, plus Roy and Hooper in Weber County. Our county pages list the cities teachers currently cover, and we don't teach in Idaho.",
+    a: "Our teachers drive to students' homes in Salt Lake, Utah and Davis counties in Utah, plus the Ogden area in Weber County. Our county pages list the cities teachers currently cover, and we don't teach in Idaho.",
     onPage: "list",
   },
   {

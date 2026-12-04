@@ -19,7 +19,7 @@ export default function UtahCallout() {
     >
       <p className="font-bold text-zinc-900">In Utah? A Volz Method teacher drives to your house.</p>
       <p className="mt-1">
-        Weekly piano lessons at home in Salt Lake, Utah and Davis counties, $29–$52 per student per half hour.
+        Weekly piano lessons at home in Salt Lake, Utah and Davis counties and the Ogden area, $29–$52 per student per half hour.
       </p>
       <p className="mt-2 flex flex-wrap items-center gap-x-4">
         <Link href="/areas-we-serve" className={`inline-flex min-h-11 items-center ${link}`}>

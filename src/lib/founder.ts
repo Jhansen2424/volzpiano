@@ -34,7 +34,7 @@ export const FOUNDER_QUOTE =
  * About page. AI answers describe a business from text like this; keep it to
  * confirmed facts only.
  */
-export const ORG_SUMMARY = `Volz Method Piano Lessons is a Utah piano school founded in ${FOUNDING_YEAR} by ${FOUNDER_NAME}. Our teachers drive to families' homes in Salt Lake, Utah and Davis counties for weekly private lessons built on the Volz Method: reading, composing, playing by ear and arranging. Lessons are $29–$52 per student per half hour, rated ${RATING} stars across ${REVIEW_COUNT} Google reviews.`;
+export const ORG_SUMMARY = `Volz Method Piano Lessons is a Utah piano school founded in ${FOUNDING_YEAR} by ${FOUNDER_NAME}. Our teachers drive to families' homes in Salt Lake, Utah and Davis counties and the Ogden area for weekly private lessons built on the Volz Method: reading, composing, playing by ear and arranging. Lessons are $29–$52 per student per half hour, rated ${RATING} stars across ${REVIEW_COUNT} Google reviews.`;
 
 /** Short reference used wherever a page names him (author, founder). */
 export const FOUNDER_REF = {

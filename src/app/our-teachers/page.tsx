@@ -2,7 +2,8 @@ import Image from "next/image";
 import StubPage from "@/app/components/StubPage";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
-import { TEACHERS } from "@/lib/teachers";
+import Link from "next/link";
+import { TEACHERS, type Teacher } from "@/lib/teachers";
 
 function Stars() {
   return (
@@ -13,6 +14,59 @@ function Stars() {
         </svg>
       ))}
     </span>
+  );
+}
+
+
+/** Sections on the page, in order. Mike's focus cities (South Jordan, Farmington) lead their sections. */
+const AREAS: { key: Teacher["area"]; heading: string; label: string; href: string }[] = [
+  { key: "salt-lake", heading: "Salt Lake County", label: "Salt Lake County", href: "/piano-lessons-salt-lake-county" },
+  { key: "davis", heading: "Davis County and the Ogden area", label: "Davis County", href: "/piano-lessons-davis-county" },
+  { key: "utah", heading: "Utah County", label: "Utah County", href: "/piano-lessons-utah-county" },
+];
+
+function TeacherCard({ t }: { t: Teacher }) {
+  return (
+    <article id={t.slug} className="scroll-mt-28">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+        <Image
+          src={t.photo}
+          alt={`${t.name}, Volz Method piano teacher`}
+          width={640}
+          height={800}
+          sizes="(min-width: 640px) 176px, 100vw"
+          className="w-full max-w-[240px] shrink-0 rounded-2xl object-cover shadow-md sm:w-44"
+        />
+        <div>
+          <h3 className="text-2xl font-extrabold text-zinc-900">{t.name}</h3>
+          <p className="mt-2 text-sm text-zinc-700">
+            <span className="font-semibold text-zinc-900">Drives to:</span> {t.cities.join(", ")}
+          </p>
+          {t.bio.map((para) => (
+            <p key={para.slice(0, 24)} className="mt-4 leading-relaxed text-zinc-700">
+              {para}
+            </p>
+          ))}
+          {t.bioNote && <p className="mt-3 text-sm italic text-zinc-600">{t.bioNote}</p>}
+        </div>
+      </div>
+      <figure className="mt-6 rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
+        <Stars />
+        <blockquote className="mt-2 leading-relaxed text-zinc-700">&ldquo;{t.review.text}&rdquo;</blockquote>
+        <figcaption className="mt-3 text-sm text-zinc-600">
+          {t.review.author}, {t.review.role} &middot;{" "}
+          <a
+            href={t.review.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-accent hover:underline"
+          >
+            Read the review on Google
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </figcaption>
+      </figure>
+    </article>
   );
 }
 
@@ -46,50 +100,37 @@ export default function OurTeachersPage() {
         badge="Our Teachers"
         title="Meet Some of"
         highlight="Our Teachers"
-        description="Every Volz Method teacher drives to your house and trains for three months in the Volz Method. Here are three of them, in their own words."
+        description="Every Volz Method teacher drives to your house and trains for three months in the Volz Method. Meet them by area, in their own words."
         primaryCta={{ href: "/schedule-call", label: "Book a Free Call" }}
         body={
-          <div className="space-y-16">
-            {TEACHERS.map((t) => (
-              <article key={t.slug} id={t.slug} className="scroll-mt-28">
-                <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-                  <Image
-                    src={t.photo}
-                    alt={`${t.name}, Volz Method piano teacher`}
-                    width={640}
-                    height={800}
-                    sizes="(min-width: 640px) 176px, 100vw"
-                    className="w-full max-w-[240px] shrink-0 rounded-2xl object-cover shadow-md sm:w-44"
-                  />
-                  <div>
-                    <h2 className="text-2xl font-extrabold text-zinc-900">{t.name}</h2>
-                    <p className="mt-2 text-sm text-zinc-700">
-                      <span className="font-semibold text-zinc-900">Drives to:</span> {t.cities.join(", ")}
-                    </p>
-                    <p className="mt-4 leading-relaxed text-zinc-700">{t.bio}</p>
+          <div>
+            <nav aria-label="Teachers by area" className="mb-12 flex flex-wrap gap-x-5 text-sm">
+              {AREAS.map((a) => (
+                <a key={a.key} href={`#${a.key}`} className="inline-flex min-h-11 items-center font-semibold text-brand-ink underline underline-offset-2 hover:no-underline">
+                  {a.heading}
+                </a>
+              ))}
+            </nav>
+            <div className="space-y-20">
+              {AREAS.map((a) => (
+                <section key={a.key} id={a.key} aria-labelledby={`${a.key}-heading`} className="scroll-mt-28">
+                  <h2 id={`${a.key}-heading`} className="text-3xl font-extrabold tracking-tight text-zinc-900">
+                    {a.heading}
+                  </h2>
+                  <p className="mt-2 text-zinc-600">
+                    <Link href={a.href} className="font-semibold text-brand-ink underline underline-offset-2 hover:no-underline">
+                      See every city we serve in {a.label}
+                    </Link>
+                  </p>
+                  <div className="mt-8 space-y-16">
+                    {TEACHERS.filter((t) => t.area === a.key).map((t) => (
+                      <TeacherCard key={t.slug} t={t} />
+                    ))}
                   </div>
-                </div>
-                <figure className="mt-6 rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
-                  <Stars />
-                  <blockquote className="mt-2 leading-relaxed text-zinc-700">
-                    &ldquo;{t.review.text}&rdquo;
-                  </blockquote>
-                  <figcaption className="mt-3 text-sm text-zinc-600">
-                    {t.review.author}, {t.review.role} &middot;{" "}
-                    <a
-                      href={t.review.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold text-accent hover:underline"
-                    >
-                      Read the review on Google
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </figcaption>
-                </figure>
-              </article>
-            ))}
-            <p className="text-center leading-relaxed text-zinc-700">
+                </section>
+              ))}
+            </div>
+            <p className="mt-16 text-center leading-relaxed text-zinc-700">
               Which teacher you get depends on your city. Book a free 15-minute call and we&rsquo;ll match your child
               with a teacher who drives to you.
             </p>

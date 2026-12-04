@@ -6,6 +6,15 @@ import { OG_IMAGES } from "@/lib/site";
 import { FAQS } from "@/app/lp/_components/lpData";
 import LandingPage, { LandingSection } from "./LandingPage";
 import DirectAnswer from "./DirectAnswer";
+import TeacherList from "./TeacherList";
+import { TEACHERS, type Teacher } from "@/lib/teachers";
+
+/** Which teachers belong on which county page (Teacher.area). */
+const TEACHER_AREA: Record<string, Teacher["area"]> = {
+  "piano-lessons-salt-lake-county": "salt-lake",
+  "piano-lessons-utah-county": "utah",
+  "piano-lessons-davis-county": "davis",
+};
 
 /** Shared questions every county page answers after its local ones. */
 const SHARED_FAQ_QUESTIONS = [
@@ -100,12 +109,17 @@ export default function AreaPage({ slug }: { slug: string }) {
             ))}
           </div>
           <p className="mt-8 text-zinc-600">
-            Live in {area.askAbout.slice(0, -1).join(", ")} or {area.askAbout.at(-1)}?{" "}
+            Live in {area.askAbout.length > 1 ? `${area.askAbout.slice(0, -1).join(", ")} or ` : ""}
+            {area.askAbout.at(-1)}?{" "}
             <Link href="/schedule-call" className="font-semibold text-brand-ink underline underline-offset-2 hover:no-underline">
               Book a free call
             </Link>{" "}
             and we&rsquo;ll tell you right away whether a teacher can reach you.
           </p>
+          <TeacherList
+            heading={`Teachers in ${area.county}`}
+            teachers={TEACHERS.filter((t) => t.area === TEACHER_AREA[area.slug])}
+          />
         </div>
       </section>
 
