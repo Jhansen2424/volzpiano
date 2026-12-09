@@ -115,6 +115,10 @@ export default function UtahFitsAllPage() {
           <a href="https://support.withodyssey.com/hc/en-us" className={link} rel="noopener noreferrer" target="_blank">
             Odyssey<span className="sr-only"> (opens in a new tab)</span>
           </a>
+          . For who qualifies, award amounts and how paying a teacher works, see{" "}
+          <Link href="/how-to-pay-for-piano-lessons-with-utah-fits-all" className={link}>
+            how to pay for piano lessons with Utah Fits All
+          </Link>
           .
         </p>
         <p>
