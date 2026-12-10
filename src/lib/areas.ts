@@ -42,7 +42,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
     slug: "piano-lessons-salt-lake-county",
     county: "Salt Lake County",
     label: "Salt Lake County",
-    metaTitle: "In-Home Piano Lessons in Salt Lake County, UT",
+    metaTitle: "Salt Lake County Piano Lessons | We Drive to You",
     metaDescription:
       "Piano lessons at home for kids in Salt Lake City, Murray, Sandy, Draper, West Jordan, South Jordan, Herriman and nearby. The teacher drives to you. From $29 per half hour.",
     heroLine:
@@ -80,7 +80,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
     slug: "piano-lessons-utah-county",
     county: "Utah County",
     label: "Utah County",
-    metaTitle: "In-Home Piano Lessons in Utah County, UT",
+    metaTitle: "Utah County Piano Lessons | We Drive to You",
     metaDescription:
       "Piano lessons at home for kids in Lehi, American Fork, Saratoga Springs, Eagle Mountain, Orem, Provo and nearby. The teacher drives to you. From $29.",
     heroLine:
@@ -116,7 +116,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
     slug: "piano-lessons-davis-county",
     county: "Davis County",
     label: "Davis County",
-    metaTitle: "In-Home Piano Lessons in Davis County, UT",
+    metaTitle: "Davis County Piano Lessons | We Drive to You",
     metaDescription:
       "Piano lessons at home for kids in Bountiful, Farmington, Kaysville, Layton, Syracuse and nearby, plus Ogden and the Ogden area. The teacher drives to you.",
     heroLine:

@@ -73,11 +73,29 @@ export const CONSOLIDATED_POST_REDIRECTS: Record<string, string> = {
   "homeschool-piano-lessons-utah-idaho-parent-guide": "/homeschool-piano-lessons-utah",
 };
 
+/**
+ * WordPress published these four posts twice under the same title; the copy
+ * got a "-2" slug. The copies already pointed their canonical tag at the
+ * original, so Google indexed only the original. Redirecting them finishes
+ * the job (Dec 2026).
+ */
+export const DUPLICATE_POST_REDIRECTS: Record<string, string> = {
+  "start-your-musical-journey-with-beginners-piano-lessons-at-volz-piano-2":
+    "/start-your-musical-journey-with-beginners-piano-lessons-at-volz-piano",
+  "discover-the-joy-of-music-with-salt-lake-piano-lessons-at-volz-piano-2":
+    "/discover-the-joy-of-music-with-salt-lake-piano-lessons-at-volz-piano",
+  "elevate-your-music-journey-with-orem-piano-lessons-at-volz-piano-2":
+    "/elevate-your-music-journey-with-orem-piano-lessons-at-volz-piano",
+  "master-the-art-of-piano-with-utah-piano-lessons-at-volz-piano-2":
+    "/master-the-art-of-piano-with-utah-piano-lessons-at-volz-piano",
+};
+
 /** Slugs that must not appear in blog listings or the sitemap. */
 export const REDIRECTED_SLUGS = new Set<string>([
   ...Object.keys(LEGACY_CITY_REDIRECTS),
   ...Object.keys(LEGACY_PAGE_REDIRECTS),
   ...Object.keys(CONSOLIDATED_POST_REDIRECTS),
+  ...Object.keys(DUPLICATE_POST_REDIRECTS),
 ]);
 
 /**
@@ -93,7 +111,12 @@ export const GOOGLE_REVIEW_URL =
 type NextRedirect = { source: string; destination: string; permanent: boolean };
 
 export function nextRedirects(): NextRedirect[] {
-  const single = { ...LEGACY_CITY_REDIRECTS, ...LEGACY_PAGE_REDIRECTS, ...CONSOLIDATED_POST_REDIRECTS };
+  const single = {
+    ...LEGACY_CITY_REDIRECTS,
+    ...LEGACY_PAGE_REDIRECTS,
+    ...CONSOLIDATED_POST_REDIRECTS,
+    ...DUPLICATE_POST_REDIRECTS,
+  };
   return [
     ...Object.entries(single).map(([slug, destination]) => ({
       source: `/${slug}`,

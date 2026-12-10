@@ -14,6 +14,7 @@ import extraPosts from "@/content/blog-posts-extra.json";
 import { getPublishedPosts } from "@/lib/blog";
 import {
   CONSOLIDATED_POST_REDIRECTS,
+  DUPLICATE_POST_REDIRECTS,
   GOOGLE_REVIEW_URL,
   LEGACY_CITY_REDIRECTS,
   LEGACY_PAGE_REDIRECTS,
@@ -35,9 +36,11 @@ describe("permanent redirects", () => {
   const redirects = nextRedirects();
 
   it("internal redirects are permanent and point at a page that exists", () => {
+    const listed = new Set(getPublishedPosts().map((p) => `/${p.slug}`));
     for (const r of redirects.filter((x) => x.destination.startsWith("/"))) {
       expect(r.permanent).toBe(true);
-      expect({ source: r.source, ok: routeExists(r.destination) }).toEqual({ source: r.source, ok: true });
+      const ok = routeExists(r.destination) || listed.has(r.destination);
+      expect({ source: r.source, ok }).toEqual({ source: r.source, ok: true });
     }
   });
 
@@ -58,7 +61,10 @@ describe("permanent redirects", () => {
   });
 
   it("only shadow blog posts that were deliberately consolidated", () => {
-    const consolidated = new Set(Object.keys(CONSOLIDATED_POST_REDIRECTS));
+    const consolidated = new Set([
+      ...Object.keys(CONSOLIDATED_POST_REDIRECTS),
+      ...Object.keys(DUPLICATE_POST_REDIRECTS),
+    ]);
     const legacy = [...Object.keys(LEGACY_CITY_REDIRECTS), ...Object.keys(LEGACY_PAGE_REDIRECTS)];
     for (const slug of legacy) expect({ slug, isPost: allPostSlugs.has(slug) }).toEqual({ slug, isPost: false });
     for (const slug of consolidated) expect({ slug, isPost: allPostSlugs.has(slug) }).toEqual({ slug, isPost: true });
@@ -75,6 +81,16 @@ describe("permanent redirects", () => {
     const listed = new Set(getPublishedPosts().map((p) => p.slug));
     for (const slug of Object.keys(CONSOLIDATED_POST_REDIRECTS)) {
       expect({ slug, listed: listed.has(slug) }).toEqual({ slug, listed: false });
+    }
+  });
+
+  it("send each WordPress \"-2\" duplicate post to its original", () => {
+    expect(Object.keys(DUPLICATE_POST_REDIRECTS)).toHaveLength(4);
+    const listed = new Set(getPublishedPosts().map((p) => p.slug));
+    for (const [dup, dest] of Object.entries(DUPLICATE_POST_REDIRECTS)) {
+      expect(dup).toBe(`${dest.slice(1)}-2`);
+      expect({ dup, listed: listed.has(dup) }).toEqual({ dup, listed: false });
+      expect({ dest, listed: listed.has(dest.slice(1)) }).toEqual({ dest, listed: true });
     }
   });
 });

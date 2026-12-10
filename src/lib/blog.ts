@@ -121,6 +121,34 @@ export function getPostBySlug(
   return post;
 }
 
+/**
+ * "Keep reading" links for a post: the next `count` posts after it in its own
+ * category (newest first, wrapping round), topped up from the whole list when
+ * the category is too small.
+ *
+ * Taking the *next* posts rather than the newest ones spreads the links: every
+ * post is linked from the posts just before it, so none is left with no links
+ * pointing at it. Picking the newest posts sent every link to the same few.
+ */
+export function getRelatedPosts(post: Pick<BlogPost, "slug" | "category">, count = 3, now: Date = new Date()): BlogPost[] {
+  const all = getPublishedPosts(now);
+  const following = (pool: BlogPost[]): BlogPost[] => {
+    const i = pool.findIndex((p) => p.slug === post.slug);
+    const out: BlogPost[] = [];
+    for (let k = 1; k <= pool.length && out.length < count; k++) {
+      const p = pool[(i + k + pool.length) % pool.length];
+      if (p.slug !== post.slug) out.push(p);
+    }
+    return out;
+  };
+  const related = following(all.filter((p) => p.category === post.category));
+  for (const p of following(all)) {
+    if (related.length >= count) break;
+    if (!related.some((r) => r.slug === p.slug)) related.push(p);
+  }
+  return related;
+}
+
 export function getAllPublishedSlugs(now: Date = new Date()): string[] {
   return allPosts.filter((p) => isPublished(p, now) && !isRedirected(p)).map((p) => p.slug);
 }

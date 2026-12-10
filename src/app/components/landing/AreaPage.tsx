@@ -53,15 +53,15 @@ export default function AreaPage({ slug }: { slug: string }) {
   return (
     <LandingPage
       path={`/${area.slug}`}
-      eyebrow={`In-home lessons · ${area.label}`}
-      title="In-Home Piano Lessons in"
+      eyebrow={`We drive to you · ${area.label}`}
+      title="Piano Lessons in"
       highlight={area.county}
       intro={area.heroLine}
       crumbs={[
         { name: "Areas we serve", href: "/areas-we-serve" },
         { name: area.label, href: `/${area.slug}` },
       ]}
-      serviceName={`In-home piano lessons in ${area.county}, Utah`}
+      serviceName={`Piano lessons at home in ${area.county}, Utah`}
       areaServed={[
         { type: "AdministrativeArea", name: `${area.county}, Utah` },
         ...cities.map((c) => ({ type: "City" as const, name: `${c}, Utah` })),

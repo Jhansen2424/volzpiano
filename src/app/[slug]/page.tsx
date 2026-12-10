@@ -5,7 +5,7 @@ import { sanitizePostHtml } from "@/lib/sanitize";
 import { autoParagraphs } from "@/lib/autop";
 import AnimatedSection from "@/app/components/AnimatedSection";
 import { SERVICE_AREAS } from "@/lib/areas";
-import { getAllPublishedSlugs, getPostBySlug, getPublishedPosts } from "@/lib/blog";
+import { getAllPublishedSlugs, getPostBySlug, getRelatedPosts } from "@/lib/blog";
 import { FOUNDER_NAME } from "@/lib/founder";
 import UtahCallout, { splitAfterIntro } from "@/app/components/UtahCallout";
 
@@ -37,14 +37,9 @@ export default async function BlogPostPage({
   // The Utah box goes after the opening paragraph(s), never before them.
   const split = splitAfterIntro(sanitizedHtml);
 
-  // Related posts for internal linking — prefer the same category, then fill
-  // with the most recent others. Every post (including the legacy imports that
-  // have no in-body links) gets internal links to peers + key pages this way.
-  const others = getPublishedPosts().filter((p) => p.slug !== post.slug);
-  const related = [
-    ...others.filter((p) => p.category === post.category),
-    ...others.filter((p) => p.category !== post.category),
-  ].slice(0, 3);
+  // Related posts for internal linking: the next posts in the same category,
+  // so the links spread across every post (see getRelatedPosts).
+  const related = getRelatedPosts(post);
 
   return (
     <main>

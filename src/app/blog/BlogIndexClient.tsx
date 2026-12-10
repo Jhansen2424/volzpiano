@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useInView } from "@/lib/use-in-view";
+import { BLOG_GRID_ID, BLOG_POSTS_PER_PAGE, blogPagePath } from "@/lib/blog-pages";
 
 export type IndexPost = {
   slug: string;
@@ -13,7 +14,48 @@ export type IndexPost = {
   image: string;
 };
 
-const POSTS_PER_PAGE = 12;
+/**
+ * One pagination control. With no search or tag filter the pages are real
+ * URLs (/blog/page/N), so it's a link that crawlers can follow. While a
+ * filter is on, the pages only exist in this component, so it's a button.
+ */
+function PageControl({
+  target,
+  linked,
+  onGo,
+  disabled,
+  current,
+  label,
+  className,
+  children,
+}: {
+  target: number;
+  linked: boolean;
+  onGo: (page: number) => void;
+  disabled?: boolean;
+  current?: boolean;
+  label?: string;
+  className: string;
+  children: ReactNode;
+}) {
+  if (disabled) {
+    return (
+      <span aria-disabled="true" className={`${className} pointer-events-none opacity-30`}>
+        {children}
+      </span>
+    );
+  }
+  const common = { "aria-label": label, "aria-current": current ? ("page" as const) : undefined, className };
+  return linked ? (
+    <Link href={`${blogPagePath(target)}#${BLOG_GRID_ID}`} {...common}>
+      {children}
+    </Link>
+  ) : (
+    <button type="button" onClick={() => onGo(target)} {...common}>
+      {children}
+    </button>
+  );
+}
 
 function PostCard({ post, index }: { post: IndexPost; index: number }) {
   const [ref, visible] = useInView<HTMLDivElement>({ threshold: 0.15 });
@@ -72,10 +114,17 @@ function PostCard({ post, index }: { post: IndexPost; index: number }) {
   );
 }
 
-export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
+export default function BlogIndexClient({
+  posts,
+  initialPage = 1,
+}: {
+  posts: IndexPost[];
+  /** The page this URL shows: 1 for /blog, N for /blog/page/N. */
+  initialPage?: number;
+}) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(initialPage);
   const gridRef = useRef<HTMLDivElement>(null);
 
   const allTags = Array.from(new Set(posts.map((p) => p.tag))).sort();
@@ -89,8 +138,10 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
     return matchesSearch && matchesTag;
   });
 
-  const totalPages = Math.ceil(filtered.length / POSTS_PER_PAGE);
-  const paged = filtered.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
+  const totalPages = Math.ceil(filtered.length / BLOG_POSTS_PER_PAGE);
+  const paged = filtered.slice((page - 1) * BLOG_POSTS_PER_PAGE, page * BLOG_POSTS_PER_PAGE);
+  // Unfiltered pages have their own URLs; filtered ones only exist here.
+  const linked = !searchTerm && !selectedTag;
 
   // React 19 derived-state pattern: reset page 1 when filters change
   const [prevFilters, setPrevFilters] = useState({ searchTerm, selectedTag });
@@ -178,7 +229,7 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
       </section>
 
       {/* Posts Grid */}
-      <section ref={gridRef} className="scroll-mt-8 bg-white py-8 sm:py-16">
+      <section id={BLOG_GRID_ID} ref={gridRef} className="scroll-mt-8 bg-white py-8 sm:py-16">
         <div className="mx-auto max-w-5xl px-6 sm:px-12">
           <p className="sr-only" aria-live="polite">
             {`${filtered.length} ${filtered.length === 1 ? "article" : "articles"} found.`}
@@ -194,13 +245,15 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
 
           {totalPages > 1 && (
             <nav aria-label="Blog pages" className="mt-12 flex items-center justify-center gap-1 sm:gap-2">
-              <button
-                onClick={() => goToPage(page - 1)}
+              <PageControl
+                target={page - 1}
+                linked={linked}
+                onGo={goToPage}
                 disabled={page === 1}
-                className="whitespace-nowrap rounded-lg px-2 py-2.5 text-sm font-semibold text-zinc-500 transition-colors hover:bg-zinc-100 disabled:pointer-events-none disabled:opacity-30 sm:px-3 sm:py-2"
+                className="whitespace-nowrap rounded-lg px-2 py-2.5 text-sm font-semibold text-zinc-500 transition-colors hover:bg-zinc-100 sm:px-3 sm:py-2"
               >
                 <span aria-hidden="true">← </span>Prev
-              </button>
+              </PageControl>
               {Array.from({ length: totalPages }, (_, i) => i + 1)
                 .filter((p) => p === 1 || p === totalPages || Math.abs(p - page) <= 2)
                 .reduce<(number | "dots")[]>((acc, p, idx, arr) => {
@@ -214,28 +267,32 @@ export default function BlogIndexClient({ posts }: { posts: IndexPost[] }) {
                       …
                     </span>
                   ) : (
-                    <button
+                    <PageControl
                       key={item}
-                      onClick={() => goToPage(item as number)}
-                      aria-label={`Page ${item}`}
-                      aria-current={item === page ? "page" : undefined}
-                      className={`min-w-10 rounded-lg px-2 py-2.5 text-sm font-semibold transition-colors sm:min-w-[2.25rem] sm:px-3 sm:py-2 ${
+                      target={item}
+                      linked={linked}
+                      onGo={goToPage}
+                      label={`Page ${item}`}
+                      current={item === page}
+                      className={`min-w-10 rounded-lg px-2 py-2.5 text-center text-sm font-semibold transition-colors sm:min-w-[2.25rem] sm:px-3 sm:py-2 ${
                         item === page
                           ? "bg-brand text-zinc-900 shadow-sm"
                           : "text-zinc-600 hover:bg-zinc-100"
                       }`}
                     >
                       {item}
-                    </button>
+                    </PageControl>
                   )
                 )}
-              <button
-                onClick={() => goToPage(page + 1)}
+              <PageControl
+                target={page + 1}
+                linked={linked}
+                onGo={goToPage}
                 disabled={page === totalPages}
-                className="whitespace-nowrap rounded-lg px-2 py-2.5 text-sm font-semibold text-zinc-500 transition-colors hover:bg-zinc-100 disabled:pointer-events-none disabled:opacity-30 sm:px-3 sm:py-2"
+                className="whitespace-nowrap rounded-lg px-2 py-2.5 text-sm font-semibold text-zinc-500 transition-colors hover:bg-zinc-100 sm:px-3 sm:py-2"
               >
                 Next<span aria-hidden="true"> →</span>
-              </button>
+              </PageControl>
             </nav>
           )}
         </div>
