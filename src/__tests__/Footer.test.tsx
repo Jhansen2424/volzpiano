@@ -61,6 +61,14 @@ describe("Footer", () => {
     expect(link).toHaveAttribute("href", "/privacy-policy-2");
   });
 
+  it("renders SMS Terms & Conditions right after Privacy Policy, linking to the #sms-terms heading", () => {
+    render(<Footer />);
+    const privacy = screen.getByRole("link", { name: /privacy policy/i });
+    const terms = screen.getByRole("link", { name: "SMS Terms & Conditions" });
+    expect(terms).toHaveAttribute("href", "https://www.volzpiano.com/privacy-policy-2#sms-terms");
+    expect(privacy.nextElementSibling).toBe(terms);
+  });
+
   it("renders the copyright notice with current year", () => {
     render(<Footer />);
     const year = new Date().getFullYear().toString();

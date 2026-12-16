@@ -2,6 +2,12 @@ import Link from "next/link";
 import LpAnalytics from "@/app/lp/_components/LpAnalytics";
 import { Stars } from "@/app/lp/_components/ui";
 import { CALENDLY_URL, PRICE, PRICE_UNIT, RATING, REVIEW_COUNT } from "@/app/lp/_components/lpData";
+import SmsConsentBox from "./SmsConsentBox";
+
+/** The embed parameters make Calendly post its events (including the booking
+ *  itself) to this page, which is how the SMS box is tied to an appointment.
+ *  Without them a bare iframe posts nothing. */
+const CALENDLY_EMBED_URL = `${CALENDLY_URL}?embed_domain=www.volzpiano.com&embed_type=Inline`;
 
 /**
  * The booking page every "Schedule a Call" button leads to.
@@ -55,10 +61,31 @@ export default function ScheduleCallPage() {
         </div>
       </section>
 
-      {/* Calendar first on phones; on desktop it sits beside what to expect */}
+      {/* Phones: the SMS box sits right above the calendar, then what to
+          expect. Desktop: the calendar on the left; to its right, what to
+          expect, then the SMS box, level with Calendly's phone field (the
+          first column's min-height holds it at that line). */}
       <section className="bg-white py-8 sm:py-14">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[1fr_1.35fr] lg:items-start">
-          <div className="order-2 lg:order-1">
+        <div className="mx-auto grid max-w-6xl gap-y-6 px-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-0">
+          <SmsConsentBox className="lg:col-start-2 lg:row-start-2 lg:self-start" />
+
+          <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
+            {/* Negative margin lets the 320px-min-width widget bleed to the
+                viewport edge on phones so it never overflows. */}
+            <div className="-mx-6 overflow-hidden rounded-2xl border border-zinc-200 shadow-lg sm:mx-0">
+              <iframe
+                src={CALENDLY_EMBED_URL}
+                title="Schedule your free 15-minute call"
+                className="w-full border-0"
+                style={{ height: "800px" }}
+              />
+            </div>
+            <p lang="es" className="mt-4 text-center text-sm text-zinc-600">
+              No hablamos espa&ntilde;ol. Si necesita un traductor, debe proporcionar uno en el momento de la cita.
+            </p>
+          </div>
+
+          <div className="mt-4 lg:col-start-2 lg:row-start-1 lg:mt-0 lg:min-h-[var(--phone-field-top)] [--phone-field-top:650px]">
             <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">What happens on the call</h2>
             <ol className="mt-6 space-y-5">
               {CALL_STEPS.map((step, i) => (
@@ -96,22 +123,6 @@ export default function ScheduleCallPage() {
                 where our teachers drive
               </Link>
               .
-            </p>
-          </div>
-
-          <div className="order-1 lg:order-2">
-            {/* Negative margin lets the 320px-min-width widget bleed to the
-                viewport edge on phones so it never overflows. */}
-            <div className="-mx-6 overflow-hidden rounded-2xl border border-zinc-200 shadow-lg sm:mx-0">
-              <iframe
-                src={CALENDLY_URL}
-                title="Schedule your free 15-minute call"
-                className="w-full border-0"
-                style={{ height: "800px" }}
-              />
-            </div>
-            <p lang="es" className="mt-4 text-center text-sm text-zinc-600">
-              No hablamos espa&ntilde;ol. Si necesita un traductor, debe proporcionar uno en el momento de la cita.
             </p>
           </div>
         </div>

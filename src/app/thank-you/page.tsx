@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { FloatingNotes, WaveDivider } from "../lp/_components/Decor";
 import { GA_ID } from "@/lib/site";
+import { flushPendingConsent } from "@/lib/sms-consent-client";
 
 // "Book appointment" conversion action in Google Ads (id 6558605213). The
 // base tag itself loads site-wide from the root layout — it must be on the
@@ -32,6 +33,10 @@ export default function ThankYouPage() {
     // on. Only sent once NEXT_PUBLIC_GA_ID is configured; mark "generate_lead"
     // as a key event in GA4.
     if (GA_ID) gtag("event", "generate_lead", { send_to: GA_ID, method: "calendly" });
+    // Calendly moves the visitor here right after booking. If the booking
+    // page's SMS-consent record didn't get through before it unloaded, send it
+    // now (the server keeps one record per booking).
+    void flushPendingConsent();
   }, []);
 
   return (

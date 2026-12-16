@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useInView } from "@/lib/use-in-view";
 import MotionToggle from "./MotionToggle";
 import { SOCIAL_PROFILES } from "@/lib/site";
+import { SMS_TERMS_URL } from "@/lib/sms-consent";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -105,6 +106,12 @@ export default function Footer() {
               >
                 Privacy Policy
               </Link>
+              <a
+                href={SMS_TERMS_URL}
+                className="inline-flex min-h-11 items-center text-sm text-white/70 transition-colors duration-200 hover:text-white sm:min-h-0"
+              >
+                SMS Terms &amp; Conditions
+              </a>
               <Link
                 href="/accessibility"
                 className="inline-flex min-h-11 items-center text-sm text-white/70 transition-colors duration-200 hover:text-white sm:min-h-0"

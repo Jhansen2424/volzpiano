@@ -1,6 +1,12 @@
 "use client";
 
 import AnimatedSection from "@/app/components/AnimatedSection";
+import { PRIVACY_POLICY_URL, SCHEDULE_CALL_URL, SITE_HOME_URL, SMS_TERMS_URL } from "@/lib/sms-consent";
+
+// Mike's wording (Dec 16, 2026), used word for word in both places it appears:
+// the end of "Sharing of Your Personal Data" and "SMS Consent Communication".
+const SMS_SHARING_TEXT =
+  "Volz Method Piano Lessons does not sell or share SMS opt-in information or consent with third parties or affiliates. We do not sell phone numbers collected for SMS or share them with third parties or affiliates for their own messaging or marketing.";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -25,7 +31,7 @@ export default function PrivacyPolicyPage() {
           <p
             className="mt-4 text-white/40 text-sm"
           >
-            Last updated: April 20, 2026
+            Last updated: December 16, 2026
           </p>
         </div>
         <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white to-transparent z-[1]" />
@@ -123,11 +129,7 @@ export default function PrivacyPolicyPage() {
               <p>
                 <strong>We do NOT sell your personal data.</strong>
               </p>
-              <p>
-                Mobile Opt-in, SMS consent, and phone numbers collected for SMS
-                communication purposes will <strong>NOT</strong> be shared with
-                any third party or affiliates for marketing purposes.
-              </p>
+              <p>{SMS_SHARING_TEXT}</p>
 
               <h2>Retention of Your Personal Data</h2>
               <p>
@@ -176,13 +178,12 @@ export default function PrivacyPolicyPage() {
                 posted.
               </p>
 
-              <h2>SMS Terms &amp; Conditions (TCR Compliant)</h2>
+              {/* scroll-mt clears the fixed header even while the section is
+                  still sliding in from its 20px fade-in offset. */}
+              <h2 id="sms-terms" className="scroll-mt-12">SMS Terms &amp; Conditions (TCR Compliant)</h2>
 
               <h3>SMS Consent Communication</h3>
-              <p>
-                Phone numbers collected as part of the SMS consent process will
-                not be shared with third parties for marketing purposes.
-              </p>
+              <p>{SMS_SHARING_TEXT}</p>
 
               <h3>Types of SMS Communications</h3>
               <p>
@@ -190,11 +191,9 @@ export default function PrivacyPolicyPage() {
                 Piano Lessons, you may receive messages related to:
               </p>
               <ul className="list-disc pl-6 my-4 space-y-1">
-                <li>Lesson reminders</li>
-                <li>Scheduling updates</li>
-                <li>Follow-up messages</li>
-                <li>Billing notifications</li>
-                <li>Promotions or offers (if opted in)</li>
+                <li>Consultation confirmations, reminders, rescheduling and customer support</li>
+                <li>Lesson reminders, scheduling changes, enrollment and account updates, and billing notifications</li>
+                <li>Recurring automated marketing texts about lesson openings, pricing, special offers and enrollment follow-ups, only with your express written consent</li>
               </ul>
               <p>
                 <strong>Example:</strong>
@@ -223,15 +222,19 @@ export default function PrivacyPolicyPage() {
 
               <h3>Opt-In Methods</h3>
               <p>
-                You may opt in to receive SMS messages from Volz Method Piano
-                Lessons in the following ways:
+                To opt in online, go to{" "}
+                <a href={SCHEDULE_CALL_URL}>Schedule a Call</a>, enter your
+                phone number, check the optional SMS consent box and complete
+                your booking. Entering your number or booking a call without
+                checking the box does not sign you up for texts. Consent is not
+                required to book a call or purchase lessons.
               </p>
-              <ul className="list-disc pl-6 my-4 space-y-1">
-                <li>Verbally during a phone or in-person conversation</li>
-                <li>By submitting an online form on our website</li>
-                <li>By checking an SMS consent box on a form</li>
-                <li>By filling out a paper form</li>
-              </ul>
+              <p>
+                You may also give permission for nonmarketing texts verbally or
+                in writing on a paper form. Marketing texts require your express
+                written consent. Verbal permission alone does not authorize
+                marketing texts.
+              </p>
 
               <h3>Opt-Out Method</h3>
               <p>
@@ -268,12 +271,13 @@ export default function PrivacyPolicyPage() {
               </p>
 
               <h3>Standard Messaging Disclosures</h3>
-              <ul className="list-disc pl-6 my-4 space-y-1">
-                <li>Message and data rates may apply</li>
-                <li>You can opt out at any time by texting STOP</li>
-                <li>For help, text HELP or contact us directly</li>
-                <li>Message frequency may vary</li>
-              </ul>
+              <p>
+                Message frequency may vary. Message and data rates may apply.
+                Text STOP at any time to opt out. For assistance, text HELP or
+                visit <a href={SITE_HOME_URL}>www.volzpiano.com</a>. See our{" "}
+                <a href={PRIVACY_POLICY_URL}>Privacy Policy</a> and{" "}
+                <a href={SMS_TERMS_URL}>SMS Terms &amp; Conditions</a>.
+              </p>
 
               <h2>Contact Us</h2>
               <p>
