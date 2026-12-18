@@ -127,6 +127,10 @@ export default function AreasWeServePage() {
           <Link href="/in-home-piano-lessons-vs-online-why-in-person-wins-for-kids" className={link}>
             online lessons
           </Link>
+          . Getting ready for the first visit? Here&rsquo;s{" "}
+          <Link href="/what-to-expect-when-a-piano-teacher-drives-to-your-house" className={link}>
+            what to expect when a piano teacher drives to your house
+          </Link>
           .
         </p>
         <p>
